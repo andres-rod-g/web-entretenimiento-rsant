@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entretenimiento RS | Agencia de Impacto Visual</title>
+    <!-- Tailwind CSS para diseño moderno rápido -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Urbanist -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Urbanist:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos premium -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Urbanist', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            red: '#FF3B30',
+                            dark: '#0E0E0E',      /* Negro carbón premium */
+                            light: '#FFFFFF',     /* Blanco puro */
+                            grayBg: '#F4F4F6',    /* Gris suave de contraste */
+                            border: '#E4E4E7',    /* Borde fino */
+                            muted: '#666666',     /* Texto secundario */
+                            lightMuted: '#999999' /* Texto atenuado */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estética refinada modo claro */
+        .soft-shadow {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        }
+        .premium-shadow {
+            box-shadow: 0 20px 50px rgba(14, 14, 14, 0.08);
+        }
+        
+        /* --- ANIMACIONES DE BLOBS LÍQUIDOS DINÁMICOS --- */
+        @keyframes float-blob-1 {
+            0% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+            33% { transform: translate(50px, -70px) scale(1.15) rotate(120deg); }
+            66% { transform: translate(-40px, 50px) scale(0.9) rotate(240deg); }
+            100% { transform: translate(0px, 0px) scale(1) rotate(360deg); }
+        }
+        @keyframes float-blob-2 {
+            0% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+            33% { transform: translate(-60px, 60px) scale(0.85) rotate(-120deg); }
+            66% { transform: translate(70px, -50px) scale(1.2) rotate(-240deg); }
+            100% { transform: translate(0px, 0px) scale(1) rotate(-360deg); }
+        }
+        @keyframes float-blob-3 {
+            0% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+            33% { transform: translate(60px, 40px) scale(1.1) rotate(90deg); }
+            66% { transform: translate(-50px, -60px) scale(0.8) rotate(180deg); }
+            100% { transform: translate(0px, 0px) scale(1) rotate(270deg); }
+        }
+        
+        .animate-blob-1 {
+            animation: float-blob-1 22s infinite alternate ease-in-out;
+        }
+        .animate-blob-2 {
+            animation: float-blob-2 26s infinite alternate ease-in-out;
+        }
+        .animate-blob-3 {
+            animation: float-blob-3 30s infinite alternate ease-in-out;
+        }
+
+        /* Estilos para el slider de Antes/Después */
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+        }
+        .before-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(0.6) contrast(0.85) brightness(0.95) saturate(0.8);
+        }
+        .after-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: contrast(1.18) brightness(1.04) saturate(1.25) sepia(0.02);
+            transition: filter 0.5s ease;
+        }
+        .slider-resize {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            overflow: hidden;
+            border-right: 2px solid #FF3B30;
+        }
+        .slider-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: #FF3B30;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: ew-resize;
+            box-shadow: 0 4px 15px rgba(255, 59, 48, 0.4);
+            z-index: 10;
+        }
+        
+        /* Personalizar barra de scroll modo claro */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4F4F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4D4D8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF3B30;
+        }
+    </style>
+</head>
+<body class="bg-brand-light text-brand-dark font-sans antialiased overflow-x-hidden">
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-brand-light/90 backdrop-blur-md border-b border-brand-border transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Logotipo -->
+            <a href="#" class="flex items-center gap-2 font-display font-extrabold text-2xl tracking-tight">
+                <span class="text-brand-dark">Entretenimiento</span><span class="text-brand-red">RS</span>
+            </a>
+
+            <!-- Enlaces escritorio -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold tracking-wide">
+                <a href="#inicio" class="text-brand-dark hover:text-brand-red transition-colors">Inicio</a>
+                <a href="#retoque" class="text-brand-muted hover:text-brand-red transition-colors">Retoque Pro</a>
+                <a href="#video" class="text-brand-muted hover:text-brand-red transition-colors flex items-center gap-1.5">
+                    Videos <span class="bg-brand-red text-white text-[9px] px-1.5 py-0.5 rounded-full font-bold">HOT</span>
+                </a>
+                <a href="#servicios" class="text-brand-muted hover:text-brand-red transition-colors">Servicios</a>
+                <a href="#cotizador" class="text-brand-muted hover:text-brand-red transition-colors">Cotizador</a>
+                <a href="#proceso" class="text-brand-muted hover:text-brand-red transition-colors">Método</a>
+            </div>
+
+            <!-- Botón de Contacto -->
+            <div>
+                <a href="#contacto" class="bg-brand-dark hover:bg-brand-red text-white font-bold text-xs uppercase tracking-widest px-6 py-3 rounded-full transition-all duration-300 flex items-center gap-2">
+                    Iniciar Proyecto <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HÉROE (Hero Section Renovado con Blobs Líquidos Dinámicos) -->
+    <section id="inicio" class="relative min-h-screen pt-32 pb-24 flex items-center justify-center overflow-hidden bg-brand-light">
+        
+        <!-- CONTENEDOR DE BLOBS ORGÁNICOS INTERACTIVOS (Alto Impacto Visual) -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
+            <!-- Blob 1 - Rojo Coral de la Marca -->
+            <div class="absolute top-[10%] left-[5%] w-[450px] h-[450px] bg-brand-red/15 rounded-full blur-[140px] animate-blob-1"></div>
+            <!-- Blob 2 - Naranja Cálido Editorial -->
+            <div class="absolute top-[35%] right-[5%] w-[550px] h-[550px] bg-amber-400/10 rounded-full blur-[150px] animate-blob-2"></div>
+            <!-- Blob 3 - Magenta/Rosa de Vanguardia -->
+            <div class="absolute bottom-[8%] left-[25%] w-[420px] h-[420px] bg-pink-500/10 rounded-full blur-[130px] animate-blob-3"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            <!-- Textos del Hero -->
+            <div class="lg:col-span-6 text-left space-y-6">
+                <div class="inline-flex items-center gap-2.5 bg-brand-grayBg border border-brand-border px-3.5 py-1.5 rounded-full soft-shadow">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-red opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-red"></span>
+                    </span>
+                    <span class="text-[10px] font-black tracking-widest text-brand-dark uppercase">CREATIVE STUDIO EN VIVO</span>
+                </div>
+                <h1 class="font-display font-black text-6xl md:text-7xl lg:text-8xl tracking-tighter leading-[0.85] text-brand-dark">
+                    Estética digital <br>que <span class="relative inline-block text-brand-red">vende.<span class="absolute bottom-1 left-0 w-full h-2 bg-brand-red/10 rounded"></span></span>
+                </h1>
+                <p class="text-brand-muted text-lg md:text-xl font-light max-w-xl leading-relaxed">
+                    Elevamos tus fotografías base a calidad publicitaria, producimos videos magnéticos que retienen audiencias y diseñamos portales web interactivos de alto impacto visual.
+                </p>
+
+                <!-- Panel Interactivo de Filtros Rápidos -->
+                <div class="bg-white/80 backdrop-blur-md border border-brand-border rounded-2xl p-4 max-w-xl space-y-3 soft-shadow">
+                    <p class="text-xs font-bold uppercase tracking-wider text-brand-dark flex items-center gap-1.5">
+                        <i class="fa-solid fa-sliders text-brand-red"></i> Revelado Instantáneo (Prueba un estilo):
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="changeHeroFilter('cine')" class="hero-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border border-brand-border bg-white text-brand-dark hover:bg-brand-red hover:text-white hover:border-brand-red transition-all shadow-sm">
+                            🎬 Cine Dorado
+                        </button>
+                        <button onclick="changeHeroFilter('editorial')" class="hero-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border border-brand-border bg-white text-brand-dark hover:bg-brand-red hover:text-white hover:border-brand-red transition-all shadow-sm">
+                            📷 Editorial Minimal
+                        </button>
+                        <button onclick="changeHeroFilter('cyber')" class="hero-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border border-brand-border bg-white text-brand-dark hover:bg-brand-red hover:text-white hover:border-brand-red transition-all shadow-sm">
+                            ⚡ Cyber Vibe
+                        </button>
+                        <button onclick="changeHeroFilter('raw')" class="hero-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border border-brand-border bg-white text-brand-dark hover:bg-brand-red hover:text-white hover:border-brand-red transition-all shadow-sm">
+                            🍃 RAW Original
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Botones de Acción principales -->
+                <div class="flex flex-wrap gap-4 pt-2">
+                    <a href="#retoque" class="bg-brand-red hover:bg-brand-red/90 text-white font-bold text-sm tracking-wide px-8 py-4 rounded-full transition-all duration-300 transform hover:-translate-y-1 shadow-md flex items-center gap-3">
+                        Ver Retoque Pro <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </a>
+                    <a href="#cotizador" class="border border-brand-dark/20 hover:border-brand-dark text-brand-dark font-semibold text-sm tracking-wide px-8 py-4 rounded-full transition-all duration-300 flex items-center gap-2">
+                        Calcula tu tarifa <i class="fa-solid fa-calculator"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Previsualización Estética Rápida (Slider de Antes/Después de entrada) -->
+            <div class="lg:col-span-6 relative">
+                <!-- Marco del Workspace simulado -->
+                <div class="bg-white/80 backdrop-blur-md border border-brand-border rounded-[32px] p-4 premium-shadow relative overflow-hidden">
+                    <div class="absolute top-6 left-6 bg-brand-dark/90 backdrop-blur-md text-white text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full z-20 border border-white/10 shadow-sm">
+                        <i class="fa-solid fa-photo-film text-brand-red mr-1.5 animate-pulse"></i> DEMO EN VIVO
+                    </div>
+                    
+                    <!-- Slider de comparación del Hero -->
+                    <div class="slider-container rounded-2xl border border-brand-border aspect-[4/5] w-full" id="heroSlider">
+                        <!-- Imagen de Fondo (Después / Retocada) -->
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop" class="after-image" id="heroImgAfter" alt="Después Retoque Pro">
+                        
+                        <!-- Contenedor Redimensionable (Antes / Original) -->
+                        <div class="slider-resize" id="heroSliderResize" style="width: 50%;">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop" class="before-image" alt="Antes Retoque Pro">
+                        </div>
+
+                        <!-- Tirador de Control -->
+                        <div class="slider-handle" id="heroSliderHandle" style="left: 50%;">
+                            <i class="fa-solid fa-arrows-left-right text-xs"></i>
+                        </div>
+
+                        <!-- Estado del Preset Flotante -->
+                        <div class="absolute bottom-6 right-6 bg-brand-red text-white text-[10px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-lg z-20 shadow-lg" id="activeFilterBadge">
+                            PRESET: EDITORIAL MINIMAL
+                        </div>
+                    </div>
+
+                    <!-- Datos informativos inferiores -->
+                    <div class="flex justify-between items-center mt-4 px-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 bg-brand-red rounded-full"></span>
+                            <span class="text-xs font-bold text-brand-dark">Arraste el control</span>
+                        </div>
+                        <span class="text-[11px] font-semibold text-brand-muted">Proyecto: #RS_HERO_PREVIEW</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIOS / MARCAS DE CONFIANZA -->
+    <section class="border-y border-brand-border bg-brand-grayBg py-10 overflow-hidden relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <p class="text-center text-xs font-bold text-brand-muted uppercase tracking-widest mb-8">Nuestros creadores y marcas aliadas han colaborado con</p>
+            <div class="flex flex-wrap items-center justify-center md:justify-between gap-8 opacity-60 hover:opacity-100 transition-opacity duration-300 text-brand-dark">
+                <span class="font-display font-black text-2xl tracking-widest">RED BULL</span>
+                <span class="font-display font-black text-2xl tracking-widest">XBOX</span>
+                <span class="font-display font-black text-2xl tracking-widest">HUBSPOT</span>
+                <span class="font-display font-black text-2xl tracking-widest">JD SPORTS</span>
+                <span class="font-display font-black text-2xl tracking-widest">TIKTOK</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE RETOQUE INTERACTIVO (Antes y Después) -->
+    <section id="retoque" class="py-24 bg-brand-light relative border-b border-brand-border z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <div class="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-brand-red uppercase">
+                    <span class="inline-block w-2 h-2 bg-brand-red rounded-sm"></span> Producto Estrella
+                </div>
+                <h2 class="font-display font-extrabold text-4xl md:text-6xl tracking-tight text-brand-dark">
+                    Retoque Fotográfico <span class="text-brand-red">Pro</span>
+                </h2>
+                <p class="text-brand-muted text-base md:text-lg font-light">
+                    Arrastra el control central para comparar una foto de smartphone o cruda (izquierda) con el resultado final optimizado para campañas, redes o portafolio profesional (derecha).
+                </p>
+            </div>
+
+            <!-- Contenedor del Slider Antes/Después Principal -->
+            <div class="max-w-4xl mx-auto">
+                <div class="slider-container rounded-3xl border border-brand-border premium-shadow aspect-[16/10] w-full" id="beforeAfterSlider">
+                    <!-- Imagen de Fondo (Después / Retocada) -->
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1200&auto=format&fit=crop" class="after-image" alt="Después Retoque Pro">
+                    
+                    <!-- Contenedor Redimensionable (Antes / Original) -->
+                    <div class="slider-resize" id="sliderResize">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1200&auto=format&fit=crop" class="before-image" alt="Antes Retoque Pro">
+                    </div>
+
+                    <!-- Tirador de Control -->
+                    <div class="slider-handle" id="sliderHandle">
+                        <i class="fa-solid fa-arrows-left-right text-sm"></i>
+                    </div>
+
+                    <!-- Etiquetas Visuales -->
+                    <div class="absolute bottom-6 left-6 bg-brand-dark/90 backdrop-blur-md px-3 py-1.5 rounded text-[11px] text-white font-bold tracking-widest uppercase z-20 border border-white/10 shadow-sm">
+                        CÁMARA BASE (RAW)
+                    </div>
+                    <div class="absolute bottom-6 right-6 bg-brand-red px-3 py-1.5 rounded text-[11px] text-white font-bold tracking-widest uppercase z-20">
+                        RETOQUE PROFESIONAL RS
+                    </div>
+                </div>
+            </div>
+
+            <!-- Características de Nuestro Retoque -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+                <div class="bg-brand-grayBg border border-brand-border p-8 rounded-2xl soft-shadow">
+                    <div class="text-brand-red text-2xl mb-4"><i class="fa-solid fa-sparkles"></i></div>
+                    <h3 class="font-display font-bold text-xl text-brand-dark mb-2">Limpieza Digital Pro</h3>
+                    <p class="text-brand-muted text-sm leading-relaxed">Eliminación de imperfecciones, suavizado de piel realista sin pérdida de textura y corrección de rasgos sutiles.</p>
+                </div>
+                <div class="bg-brand-grayBg border border-brand-border p-8 rounded-2xl soft-shadow">
+                    <div class="text-brand-red text-2xl mb-4"><i class="fa-solid fa-palette"></i></div>
+                    <h3 class="font-display font-bold text-xl text-brand-dark mb-2">Gradación Cinematográfica</h3>
+                    <p class="text-brand-muted text-sm leading-relaxed">Paletas de color curadas para dar un look premium. Tonos cálidos de estudio, frialdad cyberpunk o estilo editorial.</p>
+                </div>
+                <div class="bg-brand-grayBg border border-brand-border p-8 rounded-2xl soft-shadow">
+                    <div class="text-brand-red text-2xl mb-4"><i class="fa-solid fa-lightbulb"></i></div>
+                    <h3 class="font-display font-bold text-xl text-brand-dark mb-2">Reluminación Estructural</h3>
+                    <p class="text-brand-muted text-sm leading-relaxed">Modelamos la luz digitalmente para destacar tu rostro, definiendo volúmenes e inyectando brillo profesional.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE VIDEO DE ALTO IMPACTO (Filtros Interactivos) -->
+    <section id="video" class="py-24 bg-brand-grayBg relative overflow-hidden border-b border-brand-border z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Textos Explicativos -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-brand-red uppercase">
+                        <span class="inline-block w-2 h-2 bg-brand-red rounded-sm"></span> Impacto Viral
+                    </div>
+                    <h2 class="font-display font-extrabold text-4xl md:text-6xl tracking-tight text-brand-dark">
+                        Videos que <br>detienen el <span class="text-brand-red">Scroll.</span>
+                    </h2>
+                    <p class="text-brand-muted text-lg font-light">
+                        Creamos narrativas audiovisuales súper dinámicas ideales para Reels, TikTok o campañas de anuncios. Con transiciones fluidas, diseño de sonido inmersivo y una estética que grita profesionalismo.
+                    </p>
+                    
+                    <!-- Controladores del simulador de video -->
+                    <div class="space-y-3 pt-4">
+                        <p class="text-xs font-bold uppercase tracking-wider text-brand-dark">Prueba nuestros Filtros de Color para Video:</p>
+                        <div class="flex flex-wrap gap-2" id="filterButtons">
+                            <button onclick="applyVideoFilter('natural')" class="video-filter-btn px-4 py-2 rounded-full text-xs font-bold border border-brand-dark/10 bg-white hover:bg-zinc-100 text-brand-dark transition-all active shadow-sm">
+                                Sin Filtro
+                            </button>
+                            <button onclick="applyVideoFilter('cine')" class="video-filter-btn px-4 py-2 rounded-full text-xs font-bold border border-brand-dark/10 bg-white hover:bg-zinc-100 text-brand-muted transition-all shadow-sm">
+                                Cine Cálido
+                            </button>
+                            <button onclick="applyVideoFilter('cyber')" class="video-filter-btn px-4 py-2 rounded-full text-xs font-bold border border-brand-dark/10 bg-white hover:bg-zinc-100 text-brand-muted transition-all shadow-sm">
+                                Neo Cyberpunk
+                            </button>
+                            <button onclick="applyVideoFilter('vintage')" class="video-filter-btn px-4 py-2 rounded-full text-xs font-bold border border-brand-dark/10 bg-white hover:bg-zinc-100 text-brand-muted transition-all shadow-sm">
+                                Vintage 90s
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contenedor del Simulador de Teléfono con Videos Interactivos -->
+                <div class="lg:col-span-7 flex justify-center">
+                    <!-- Teléfono en marco oscuro premium para realismo, sobre fondo claro -->
+                    <div class="relative w-80 md:w-96 aspect-[9/16] rounded-[48px] border-8 border-brand-dark bg-brand-dark p-2 premium-shadow">
+                        <!-- Sensor superior del teléfono simulado -->
+                        <div class="absolute top-4 left-1/2 -translate-x-1/2 w-32 h-6 bg-brand-dark rounded-full z-30 flex items-center justify-center">
+                            <span class="w-3.5 h-3.5 bg-black rounded-full mr-2"></span>
+                            <span class="w-10 h-1 bg-white/20 rounded-full"></span>
+                        </div>
+
+                        <!-- Pantalla del celular -->
+                        <div class="relative w-full h-full rounded-[38px] overflow-hidden bg-black">
+                            <!-- Simulación de Video / Canvas con Efectos -->
+                            <div class="absolute inset-0 z-10 transition-all duration-500" id="videoCanvas">
+                                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover transition-all duration-500" id="videoMockImg" alt="Video Showcase">
+                                
+                                <!-- Capa de Efecto de Color Dinámica -->
+                                <div class="absolute inset-0 mix-blend-color transition-all duration-500" id="videoColorOverlay"></div>
+                                <div class="absolute inset-0 mix-blend-overlay opacity-30 bg-radial-gradient transition-all duration-500" id="videoGlowOverlay"></div>
+                            </div>
+
+                            <!-- Interfaz de Red Social Simulada (Superpuesta) -->
+                            <div class="absolute inset-0 z-20 flex flex-col justify-end p-6 bg-gradient-to-t from-black/80 via-transparent to-transparent">
+                                <div class="space-y-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full border-2 border-brand-red overflow-hidden">
+                                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100&auto=format&fit=crop" class="w-full h-full object-cover" alt="RS Avatar">
+                                        </div>
+                                        <div>
+                                            <p class="text-xs font-bold text-white">@entretenimiento_rs</p>
+                                            <p class="text-[10px] text-zinc-300">Contenido de Alto Impacto</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-white/90">
+                                        ¿Quieres que tu marca tenga este nivel visual? ⚡ Mira cómo cambia el color con nuestros botones. #MarketingDigital #Aesthetics
+                                    </p>
+                                    <div class="flex items-center gap-2 text-[11px] text-white font-semibold bg-brand-red px-2.5 py-1 rounded w-fit">
+                                        <i class="fa-solid fa-music"></i> Audio Original - RS Production
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Barra Lateral de Interacción Simulada -->
+                            <div class="absolute right-4 bottom-24 z-20 flex flex-col gap-5 items-center text-white">
+                                <div class="flex flex-col items-center">
+                                    <button class="w-11 h-11 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center hover:text-brand-red transition-colors"><i class="fa-solid fa-heart"></i></button>
+                                    <span class="text-[10px] mt-1 font-bold">45.2K</span>
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <button class="w-11 h-11 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center hover:text-brand-red transition-colors"><i class="fa-solid fa-comment"></i></button>
+                                    <span class="text-[10px] mt-1 font-bold">1.2K</span>
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <button class="w-11 h-11 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center hover:text-brand-red transition-colors"><i class="fa-solid fa-share"></i></button>
+                                    <span class="text-[10px] mt-1 font-bold">Comparte</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTAFOLIO DE SERVICIOS -->
+    <section id="servicios" class="py-24 bg-brand-light relative border-b border-brand-border z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <div class="space-y-4">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-brand-red uppercase">
+                        <span class="inline-block w-2 h-2 bg-brand-red rounded-sm"></span> Soluciones Integrales
+                    </div>
+                    <h2 class="font-display font-extrabold text-4xl md:text-6xl tracking-tight text-brand-dark">
+                        Nuestras <span class="text-brand-red">Verticales</span>
+                    </h2>
+                </div>
+                <p class="text-brand-muted max-w-md font-light">
+                    Cubrimos todas las necesidades de branding visual y conversión para posicionar a tu marca en el tope de su industria.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Servicio 1: Retoque Fotográfico -->
+                <div class="bg-brand-grayBg border border-brand-border rounded-3xl p-8 hover:border-brand-red/30 transition-all duration-300 group hover:-translate-y-1 hover:bg-white soft-shadow">
+                    <div class="w-14 h-14 bg-brand-red/10 rounded-2xl flex items-center justify-center text-brand-red text-2xl mb-8 group-hover:bg-brand-red group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-camera-retro"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-brand-dark mb-3">Retoque Pro</h3>
+                    <p class="text-brand-muted text-sm leading-relaxed mb-6">Fotografías limpias, pulidas y estéticas ideales para ecommerce, banners y portafolios profesionales.</p>
+                    <a href="#contacto" class="text-xs font-bold uppercase tracking-wider text-brand-red hover:text-brand-dark transition-colors flex items-center gap-2">
+                        Saber más <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Servicio 2: Video de Alto Impacto -->
+                <div class="bg-brand-grayBg border border-brand-border rounded-3xl p-8 hover:border-brand-red/30 transition-all duration-300 group hover:-translate-y-1 hover:bg-white soft-shadow">
+                    <div class="w-14 h-14 bg-brand-red/10 rounded-2xl flex items-center justify-center text-brand-red text-2xl mb-8 group-hover:bg-brand-red group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-film"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-brand-dark mb-3">Videos Virales</h3>
+                    <p class="text-brand-muted text-sm leading-relaxed mb-6">Producción dinámica de clips optimizados para enganchar de inmediato con el algoritmo y retener audiencias.</p>
+                    <a href="#contacto" class="text-xs font-bold uppercase tracking-wider text-brand-red hover:text-brand-dark transition-colors flex items-center gap-2">
+                        Saber más <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Servicio 3: Sitios Web Next-Gen -->
+                <div class="bg-brand-grayBg border border-brand-border rounded-3xl p-8 hover:border-brand-red/30 transition-all duration-300 group hover:-translate-y-1 hover:bg-white soft-shadow">
+                    <div class="w-14 h-14 bg-brand-red/10 rounded-2xl flex items-center justify-center text-brand-red text-2xl mb-8 group-hover:bg-brand-red group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-brand-dark mb-3">Webs de Élite</h3>
+                    <p class="text-brand-muted text-sm leading-relaxed mb-6">Sitios modernos, ultrarrápidos y limpios con una tasa de conversión superior para potenciar tu marca.</p>
+                    <a href="#contacto" class="text-xs font-bold uppercase tracking-wider text-brand-red hover:text-brand-dark transition-colors flex items-center gap-2">
+                        Saber más <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Servicio 4: Influencer Marketing -->
+                <div class="bg-brand-grayBg border border-brand-border rounded-3xl p-8 hover:border-brand-red/30 transition-all duration-300 group hover:-translate-y-1 hover:bg-white soft-shadow">
+                    <div class="w-14 h-14 bg-brand-red/10 rounded-2xl flex items-center justify-center text-brand-red text-2xl mb-8 group-hover:bg-brand-red group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-brand-dark mb-3">Influencers</h3>
+                    <p class="text-brand-muted text-sm leading-relaxed mb-6">Unimos tu marca con creadores clave que impactan, optimizando el ROI mediante colaboraciones estéticas.</p>
+                    <a href="#contacto" class="text-xs font-bold uppercase tracking-wider text-brand-red hover:text-brand-dark transition-colors flex items-center gap-2">
+                        Saber más <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COTIZADOR INTELIGENTE (Interactive Tool) -->
+    <section id="cotizador" class="py-24 bg-brand-grayBg relative border-b border-brand-border z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Explicación -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-brand-red uppercase">
+                        <span class="inline-block w-2 h-2 bg-brand-red rounded-sm"></span> Cotiza al instante
+                    </div>
+                    <h2 class="font-display font-extrabold text-4xl md:text-5xl tracking-tight text-brand-dark">
+                        Arma tu Pack <span class="text-brand-red">a Medida</span>
+                    </h2>
+                    <p class="text-brand-muted text-base font-light leading-relaxed">
+                        Controla tu presupuesto de forma totalmente transparente. Selecciona la cantidad de fotos profesionales, videos de alto impacto o plataformas que necesitas para potenciar tu marca y mira tu presupuesto aproximado en tiempo real.
+                    </p>
+                    <div class="bg-white border border-brand-border p-6 rounded-2xl soft-shadow">
+                        <p class="text-xs font-bold text-brand-dark uppercase tracking-wider mb-2"><i class="fa-solid fa-shield-check text-brand-red mr-2"></i> ¿Qué incluye cada encargo?</p>
+                        <ul class="text-xs text-brand-muted space-y-2">
+                            <li>• Formatos adaptados para todas tus redes sociales.</li>
+                            <li>• Revisiones ilimitadas para garantizar excelencia.</li>
+                            <li>• Entrega digital en alta definición mediante enlace privado.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Formulario Calculador -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white border border-brand-border rounded-3xl p-8 premium-shadow space-y-8">
+                        
+                        <!-- Rango 1: Fotos Retocadas -->
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <label class="font-display font-bold text-lg text-brand-dark">Retoque Fotográfico Pro</label>
+                                <span class="bg-brand-red/10 text-brand-red font-black text-sm px-3 py-1 rounded-full" id="photoCountDisplay">10 Fotos</span>
+                            </div>
+                            <input type="range" id="photoRange" min="1" max="50" value="10" oninput="calculateEstimate()" class="w-full h-2 bg-zinc-200 rounded-lg appearance-none cursor-pointer accent-brand-red">
+                            <div class="flex justify-between text-xs text-brand-lightMuted font-semibold">
+                                <span>1 Foto</span>
+                                <span>50 Fotos</span>
+                            </div>
+                        </div>
+
+                        <!-- Rango 2: Videos Producidos -->
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <label class="font-display font-bold text-lg text-brand-dark">Videos de Alto Impacto (Reels/TikTok)</label>
+                                <span class="bg-brand-red/10 text-brand-red font-black text-sm px-3 py-1 rounded-full" id="videoCountDisplay">3 Videos</span>
+                            </div>
+                            <input type="range" id="videoRange" min="0" max="15" value="3" oninput="calculateEstimate()" class="w-full h-2 bg-zinc-200 rounded-lg appearance-none cursor-pointer accent-brand-red">
+                            <div class="flex justify-between text-xs text-brand-lightMuted font-semibold">
+                                <span>0 Videos</span>
+                                <span>15 Videos</span>
+                            </div>
+                        </div>
+
+                        <!-- Opciones adicionales -->
+                        <div class="space-y-4">
+                            <p class="font-display font-bold text-lg text-brand-dark">Servicios Extra</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <!-- Checkbox Web -->
+                                <label class="flex items-center gap-3 bg-brand-grayBg border border-brand-border p-4 rounded-xl cursor-pointer hover:border-brand-red/30 transition-all">
+                                    <input type="checkbox" id="webOption" onchange="calculateEstimate()" class="w-5 h-5 rounded accent-brand-red">
+                                    <div>
+                                        <p class="text-sm font-bold text-brand-dark">Sitio Web Next-Gen</p>
+                                        <p class="text-[11px] text-brand-muted">Diseño y desarrollo corporativo</p>
+                                    </div>
+                                </label>
+                                <!-- Checkbox Influencers -->
+                                <label class="flex items-center gap-3 bg-brand-grayBg border border-brand-border p-4 rounded-xl cursor-pointer hover:border-brand-red/30 transition-all">
+                                    <input type="checkbox" id="influencerOption" onchange="calculateEstimate()" class="w-5 h-5 rounded accent-brand-red">
+                                    <div>
+                                        <p class="text-sm font-bold text-brand-dark">Influencer Marketing</p>
+                                        <p class="text-[11px] text-brand-muted">Estrategia y vinculación</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Resultado Dinámico de la Tarifa -->
+                        <div class="border-t border-brand-border pt-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                            <div>
+                                <p class="text-xs text-brand-muted uppercase tracking-widest font-bold">Inversión Estimada</p>
+                                <div class="flex items-baseline gap-2">
+                                    <span class="font-display font-black text-4xl md:text-5xl text-brand-dark" id="priceDisplay">$540 USD</span>
+                                    <span class="text-xs text-brand-muted">/ proyecto</span>
+                                </div>
+                                <p class="text-[11px] text-brand-red font-semibold mt-1" id="deliveryDisplay"><i class="fa-regular fa-clock mr-1"></i> Entrega estimada: 5-7 días hábiles</p>
+                            </div>
+                            <div>
+                                <button onclick="sendEstimationToForm()" class="w-full md:w-auto bg-brand-red hover:bg-brand-red/90 text-white font-bold text-sm tracking-wide px-8 py-4 rounded-full transition-all duration-300 shadow-md">
+                                    Solicitar este Pack <i class="fa-solid fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESO DE TRABAJO (MÉTODO RS) -->
+    <section id="proceso" class="py-24 bg-brand-light relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <div class="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-brand-red uppercase">
+                    <span class="inline-block w-2 h-2 bg-brand-red rounded-sm"></span> Eficiencia Garantizada
+                </div>
+                <h2 class="font-display font-extrabold text-4xl md:text-6xl tracking-tight text-brand-dark">
+                    El Método <span class="text-brand-red">RS</span>
+                </h2>
+                <p class="text-brand-muted font-light">
+                    Hacemos que el proceso sea lo más fluido, transparente y libre de fricción posible para ti.
+                </p>
+            </div>
+
+            <!-- Timeline pasos -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+                <!-- Paso 1 -->
+                <div class="space-y-4 relative">
+                    <div class="font-display font-black text-6xl text-brand-red/10">01</div>
+                    <h3 class="font-display font-bold text-xl text-brand-dark">Envías tu material</h3>
+                    <p class="text-brand-muted text-sm leading-relaxed">Sube tus fotos tomadas desde celular, tus clips crudos o dinos la idea para tu futura web a nuestra nube privada.</p>
+                </div>
+                <!-- Paso 2 -->
+                <div class="space-y-4 relative">
+                    <div class="font-display font-black text-6xl text-brand-red/10">02</div>
+                    <h3 class="font-display font-bold text-xl text-brand-dark">Curaduría Creativa</h3>
+                    <p class="text-brand-muted text-sm leading-relaxed">Definimos la paleta de color cinematográfica, el ritmo de edición y la arquitectura que mejor encaje con tu nicho de mercado.</p>
+                </div>
+                <!-- Paso 3 -->
+                <div class="space-y-4 relative">
+                    <div class="font-display font-black text-6xl text-brand-red/10">03</div>
+                    <h3 class="font-display font-bold text-xl text-brand-dark">Retoque y Edición</h3>
+                    <p class="text-brand-muted text-sm leading-relaxed">Nuestro equipo experto aplica retoque pro a cada retrato, pule los videos con diseño de sonido e integra cada elemento interactivo.</p>
+                </div>
+                <!-- Paso 4 -->
+                <div class="space-y-4 relative">
+                    <div class="font-display font-black text-6xl text-brand-red/10">04</div>
+                    <h3 class="font-display font-bold text-xl text-brand-dark">Entrega de Impacto</h3>
+                    <p class="text-brand-muted text-sm leading-relaxed">Recibes todo el material editado listo para subir a redes, tu página activa y la guía estética para mantener un feed de lujo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULARIO DE CONTACTO PREMIUM -->
+    <section id="contacto" class="py-24 bg-brand-grayBg relative border-t border-brand-border z-10">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-12 space-y-4">
+                <div class="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-brand-red uppercase">
+                    <span class="inline-block w-2 h-2 bg-brand-red rounded-sm"></span> Empecemos Hoy
+                </div>
+                <h2 class="font-display font-extrabold text-4xl md:text-5xl tracking-tight text-brand-dark">
+                    Impulsa tu <span class="text-brand-red">Presencia</span>
+                </h2>
+                <p class="text-brand-muted text-sm md:text-base font-light">
+                    Rellena este breve formulario y nos pondremos en contacto contigo en menos de 24 horas hábiles. Daremos vida a tus fotos y videos.
+                </p>
+            </div>
+
+            <div class="bg-white border border-brand-border rounded-3xl p-8 md:p-12 premium-shadow">
+                <form id="contactForm" class="space-y-6" onsubmit="handleFormSubmit(event)">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Nombre -->
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-brand-dark uppercase tracking-wider">Nombre Completo</label>
+                            <input type="text" required placeholder="Ej. Andrés Pérez" class="w-full bg-brand-grayBg border border-brand-border rounded-xl px-4 py-3.5 text-brand-dark placeholder-brand-lightMuted focus:border-brand-red focus:bg-white focus:outline-none transition-all">
+                        </div>
+                        <!-- Email -->
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-brand-dark uppercase tracking-wider">Correo Electrónico</label>
+                            <input type="email" required placeholder="Ej. andres@empresa.com" class="w-full bg-brand-grayBg border border-brand-border rounded-xl px-4 py-3.5 text-brand-dark placeholder-brand-lightMuted focus:border-brand-red focus:bg-white focus:outline-none transition-all">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Red Social Principal -->
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-brand-dark uppercase tracking-wider">Instagram / TikTok / Web</label>
+                            <input type="text" placeholder="Ej. @tu_marca" class="w-full bg-brand-grayBg border border-brand-border rounded-xl px-4 py-3.5 text-brand-dark placeholder-brand-lightMuted focus:border-brand-red focus:bg-white focus:outline-none transition-all">
+                        </div>
+                        <!-- Tipo de Servicio Interesado -->
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold text-brand-dark uppercase tracking-wider">Servicio Principal</label>
+                            <select class="w-full bg-brand-grayBg border border-brand-border rounded-xl px-4 py-3.5 text-brand-dark focus:border-brand-red focus:bg-white focus:outline-none transition-all">
+                                <option value="combo_completo">Retoque + Video + Web (Combo)</option>
+                                <option value="retoque_pro">Retoque Fotográfico Pro únicamente</option>
+                                <option value="videos_impacto">Videos de Alto Impacto</option>
+                                <option value="sitio_web">Sitio Web Next-Gen</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Mensaje / Detalles -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-brand-dark uppercase tracking-wider">Cuéntanos un poco de tu proyecto</label>
+                        <textarea id="messageArea" rows="4" placeholder="Háblanos sobre lo que necesitas, tus ideas estéticas y tus objetivos..." class="w-full bg-brand-grayBg border border-brand-border rounded-xl px-4 py-3.5 text-brand-dark placeholder-brand-lightMuted focus:border-brand-red focus:bg-white focus:outline-none transition-all"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-brand-red hover:bg-brand-red/90 text-white font-bold text-sm uppercase tracking-widest py-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-3 shadow-md">
+                        Enviar Propuesta Creativa <i class="fa-solid fa-paper-plane text-xs"></i>
+                    </button>
+                </form>
+
+                <!-- Mensaje de éxito del formulario -->
+                <div id="successMsg" class="hidden mt-6 bg-brand-red/10 border border-brand-red/20 p-4 rounded-xl text-center">
+                    <p class="font-display font-bold text-lg text-brand-dark">¡Mensaje recibido con éxito! ⚡</p>
+                    <p class="text-xs text-brand-muted mt-1 font-semibold">Nos pondremos en contacto contigo en tiempo récord para dar vida a tus ideas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA (Footer) -->
+    <footer class="bg-brand-light border-t border-brand-border py-12 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-2 font-display font-extrabold text-xl tracking-tight">
+                <span class="text-brand-dark">Entretenimiento</span><span class="text-brand-red">RS</span>
+            </div>
+            <p class="text-brand-muted text-xs">
+                &copy; 2026 Entretenimiento RS. Todos los derechos reservados. Diseñado bajo estándares de vanguardia digital.
+            </p>
+            <div class="flex items-center gap-4 text-brand-muted text-sm">
+                <a href="#" class="hover:text-brand-red transition-colors"><i class="fa-brands fa-instagram text-lg"></i></a>
+                <a href="#" class="hover:text-brand-red transition-colors"><i class="fa-brands fa-tiktok text-lg"></i></a>
+                <a href="#" class="hover:text-brand-red transition-colors"><i class="fa-brands fa-youtube text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- LÓGICA JAVASCRIPT COMPLETA E INTERACTIVA -->
+    <script>
+        // --- 1. SELECCIÓN DE FILTROS EN EL HERO EN TIEMPO REAL ---
+        function changeHeroFilter(filterName) {
+            const afterImg = document.getElementById('heroImgAfter');
+            const badge = document.getElementById('activeFilterBadge');
+            
+            switch(filterName) {
+                case 'cine':
+                    afterImg.style.filter = "contrast(1.25) sepia(0.3) saturate(1.15) brightness(0.95)";
+                    badge.textContent = "PRESET: CINE DORADO";
+                    badge.className = "absolute bottom-6 right-6 bg-amber-500 text-white text-[10px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-lg z-20 shadow-lg transition-all duration-300";
+                    break;
+                case 'editorial':
+                    afterImg.style.filter = "contrast(1.18) brightness(1.04) saturate(1.25) sepia(0.02)";
+                    badge.textContent = "PRESET: EDITORIAL MINIMAL";
+                    badge.className = "absolute bottom-6 right-6 bg-brand-red text-white text-[10px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-lg z-20 shadow-lg transition-all duration-300";
+                    break;
+                case 'cyber':
+                    afterImg.style.filter = "contrast(1.35) hue-rotate(-20deg) saturate(1.5) brightness(0.9)";
+                    badge.textContent = "PRESET: CYBER VIBE";
+                    badge.className = "absolute bottom-6 right-6 bg-purple-600 text-white text-[10px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-lg z-20 shadow-lg transition-all duration-300";
+                    break;
+                case 'raw':
+                    afterImg.style.filter = "grayscale(0.6) contrast(0.85) brightness(0.95) saturate(0.8)";
+                    badge.textContent = "PRESET: RAW ORIGINAL";
+                    badge.className = "absolute bottom-6 right-6 bg-zinc-500 text-white text-[10px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-lg z-20 shadow-lg transition-all duration-300";
+                    break;
+            }
+        }
+
+        // --- 2. GESTIÓN DE SLIDERS ANTES / DESPUÉS ---
+        function setupSlider(containerId, resizeId, handleId) {
+            const container = document.getElementById(containerId);
+            const resize = document.getElementById(resizeId);
+            const handle = document.getElementById(handleId);
+
+            let isDragging = false;
+
+            const updatePosition = (clientX) => {
+                const rect = container.getBoundingClientRect();
+                let positionX = clientX - rect.left;
+
+                if (positionX < 0) positionX = 0;
+                if (positionX > rect.width) positionX = rect.width;
+
+                const percentage = (positionX / rect.width) * 100;
+                resize.style.width = `${percentage}%`;
+                handle.style.left = `${percentage}%`;
+            };
+
+            // Eventos Desktop
+            handle.addEventListener('mousedown', () => isDragging = true);
+            window.addEventListener('mouseup', () => isDragging = false);
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                updatePosition(e.clientX);
+            });
+
+            // Eventos Mobile
+            handle.addEventListener('touchstart', () => isDragging = true);
+            window.addEventListener('touchend', () => isDragging = false);
+            window.addEventListener('touchmove', (e) => {
+                if (!isDragging) return;
+                if (e.touches && e.touches[0]) {
+                    updatePosition(e.touches[0].clientX);
+                }
+            });
+        }
+
+        // Inicializar sliders interactivos (Hero y Principal de Retoque)
+        setupSlider('heroSlider', 'heroSliderResize', 'heroSliderHandle');
+        setupSlider('beforeAfterSlider', 'sliderResize', 'sliderHandle');
+
+
+        // --- 3. FILTROS DE VIDEO INTERACTIVOS ---
+        function applyVideoFilter(filterType) {
+            const img = document.getElementById('videoMockImg');
+            const colorOverlay = document.getElementById('videoColorOverlay');
+            const glowOverlay = document.getElementById('videoGlowOverlay');
+            
+            // Remover estilos previos de botones
+            const buttons = document.querySelectorAll('.video-filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('text-brand-dark', 'active', 'bg-zinc-100');
+                btn.classList.add('text-brand-muted', 'bg-white');
+            });
+
+            // Encontrar botón pulsado y activarlo
+            const activeBtn = event.currentTarget;
+            activeBtn.classList.remove('text-brand-muted', 'bg-white');
+            activeBtn.classList.add('text-brand-dark', 'active', 'bg-zinc-100');
+
+            // Aplicar efectos visuales CSS
+            switch(filterType) {
+                case 'natural':
+                    img.style.filter = "none";
+                    colorOverlay.style.backgroundColor = "transparent";
+                    glowOverlay.style.boxShadow = "none";
+                    break;
+                case 'cine':
+                    img.style.filter = "contrast(1.2) sepia(0.2) saturate(1.1)";
+                    colorOverlay.style.backgroundColor = "rgba(255, 140, 0, 0.15)";
+                    break;
+                case 'cyber':
+                    img.style.filter = "contrast(1.3) hue-rotate(45deg) saturate(1.4)";
+                    colorOverlay.style.backgroundColor = "rgba(255, 0, 128, 0.2)";
+                    break;
+                case 'vintage':
+                    img.style.filter = "contrast(0.9) brightness(1.1) saturate(0.8) blur(0.2px)";
+                    colorOverlay.style.backgroundColor = "rgba(0, 100, 255, 0.1)";
+                    break;
+            }
+        }
+
+
+        // --- 4. COTIZADOR INTELIGENTE (ESTIMADOR DE PRECIOS) ---
+        function calculateEstimate() {
+            const photos = parseInt(document.getElementById('photoRange').value);
+            const videos = parseInt(document.getElementById('videoRange').value);
+            const hasWeb = document.getElementById('webOption').checked;
+            const hasInfluencer = document.getElementById('influencerOption').checked;
+
+            // Actualizar etiquetas visuales
+            document.getElementById('photoCountDisplay').textContent = `${photos} Foto${photos > 1 ? 's' : ''}`;
+            document.getElementById('videoCountDisplay').textContent = `${videos} Video${videos > 1 ? 's' : ''}`;
+
+            // Tarifas base estimadas
+            const photoPrice = 25; // USD por foto retocada pro
+            const videoPrice = 90; // USD por video editado pro
+            const webPrice = 500;  // USD sitio web base next-gen
+            const influencerPrice = 150; // USD setup campaña base
+
+            let total = (photos * photoPrice) + (videos * videoPrice);
+            if (hasWeb) total += webPrice;
+            if (hasInfluencer) total += influencerPrice;
+
+            // Descuento progresivo por volumen
+            if (photos >= 25 || videos >= 8) {
+                total = total * 0.85; // 15% descuento
+            }
+
+            // Calcular días estimados de entrega
+            let deliveryDays = "4-6 días hábiles";
+            if (hasWeb) {
+                deliveryDays = "10-14 días hábiles";
+            } else if (photos > 30 || videos > 8) {
+                deliveryDays = "7-10 días hábiles";
+            }
+
+            // Actualizar interfaz
+            document.getElementById('priceDisplay').textContent = `$${Math.round(total)} USD`;
+            document.getElementById('deliveryDisplay').innerHTML = `<i class="fa-regular fa-clock mr-1"></i> Entrega estimada: ${deliveryDays}`;
+        }
+
+        // Pasar datos del cotizador directamente al formulario de contacto
+        function sendEstimationToForm() {
+            const photos = document.getElementById('photoRange').value;
+            const videos = document.getElementById('videoRange').value;
+            const hasWeb = document.getElementById('webOption').checked;
+            const hasInfluencer = document.getElementById('influencerOption').checked;
+            
+            let messageText = `¡Hola! Me interesa solicitar un pack estimado con:\n- ${photos} fotos profesionales\n- ${videos} videos de alto impacto`;
+            if (hasWeb) messageText += `\n- Incluye el Sitio Web Next-Gen`;
+            if (hasInfluencer) messageText += `\n- Incluye servicio de Influencer Marketing`;
+
+            document.getElementById('messageArea').value = messageText;
+            
+            // Desplazar suavemente al formulario de contacto
+            document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+        }
+
+
+        // --- 5. GESTIÓN DEL FORMULARIO DE CONTACTO ---
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            document.getElementById('contactForm').classList.add('hidden');
+            document.getElementById('successMsg').classList.remove('hidden');
+        }
+
+        // Inicializar cotizador por defecto
+        calculateEstimate();
+    </script>
+</body>
+</html>
