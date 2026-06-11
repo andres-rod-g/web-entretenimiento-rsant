@@ -6,6 +6,20 @@
 - La pagina esta en espanol y usa Tailwind CSS via CDN.
 - Fuentes externas: Google Fonts (`Plus Jakarta Sans`, `Urbanist`).
 - Iconos externos: FontAwesome via CDN.
+- Eslogan oficial: "Estética digital que vende."
+- Frase secundaria: "Transformamos imágenes comunes en contenido visual que atrae clientes."
+- Contacto principal: WhatsApp Business `+57 321 483 7752`.
+- El WhatsApp corresponde al bot de atencion inicial, cotizaciones y recepcion de material.
+- Correo corporativo y redes sociales estan pendientes de definir.
+
+## Modelo de negocio
+- Retoque fotografico: `$10.000 COP` por foto, paquete de 5 por `$45.000 COP`, pedido minimo 5 fotos.
+- Videos de alto impacto: `$50.000 COP` por video, paquete de 5 por `$225.000 COP`.
+- El cliente entrega fotos o videos originales; actualmente no hay grabacion fisica.
+- Sitio Web Next-Gen: precio base `$500.000 COP`.
+- Influencer Marketing: precio estimado `$150.000 COP`.
+- Descuentos: mas de 25 fotos 15%, mas de 8 videos 15%, varios servicios descuento personalizado.
+- Producto estrella: retoque fotografico con promesa de entrega en menos de 72 horas.
 
 ## Reglas de trabajo
 - Mantener este archivo actualizado cuando aparezcan reglas, rutas o decisiones recurrentes del proyecto.
