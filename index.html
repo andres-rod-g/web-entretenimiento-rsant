@@ -711,9 +711,9 @@
         </div>
     </section>
 
-    <!-- FORMULARIO DE CONTACTO PREMIUM -->
+    <!-- CONTACTO POR WHATSAPP -->
     <section id="contacto" class="py-24 bg-brand-grayBg relative border-t border-brand-border z-10">
-        <div class="max-w-4xl mx-auto px-6">
+        <div class="max-w-6xl mx-auto px-6">
             <div class="text-center mb-12 space-y-4">
                 <div class="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-brand-red uppercase">
                     <span class="inline-block w-2 h-2 bg-brand-red rounded-sm"></span> Empecemos Hoy
@@ -729,59 +729,82 @@
                 </a>
             </div>
 
-            <div class="bg-white border border-brand-border rounded-3xl p-8 md:p-12 premium-shadow">
-                <form id="contactForm" class="space-y-6" onsubmit="handleFormSubmit(event)">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <!-- Nombre -->
-                        <div class="space-y-2">
-                            <label class="text-xs font-bold text-brand-dark uppercase tracking-wider">Nombre Completo</label>
-                            <input id="nameInput" type="text" required placeholder="Ej. Andrés Pérez" class="w-full bg-brand-grayBg border border-brand-border rounded-xl px-4 py-3.5 text-brand-dark placeholder-brand-lightMuted focus:border-brand-red focus:bg-white focus:outline-none transition-all">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <div class="lg:col-span-7 bg-white border border-brand-border rounded-3xl p-8 md:p-10 premium-shadow">
+                    <div class="flex items-start gap-5 mb-8">
+                        <div class="w-16 h-16 rounded-2xl bg-brand-red text-white flex items-center justify-center text-3xl shrink-0">
+                            <i class="fa-brands fa-whatsapp"></i>
                         </div>
-                        <!-- WhatsApp -->
-                        <div class="space-y-2">
-                            <label class="text-xs font-bold text-brand-dark uppercase tracking-wider">WhatsApp</label>
-                            <input id="phoneInput" type="tel" required placeholder="Ej. 321 000 0000" class="w-full bg-brand-grayBg border border-brand-border rounded-xl px-4 py-3.5 text-brand-dark placeholder-brand-lightMuted focus:border-brand-red focus:bg-white focus:outline-none transition-all">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <!-- Red Social Principal -->
-                        <div class="space-y-2">
-                            <label class="text-xs font-bold text-brand-dark uppercase tracking-wider">Instagram / TikTok / Web</label>
-                            <input id="socialInput" type="text" placeholder="Ej. @tu_marca" class="w-full bg-brand-grayBg border border-brand-border rounded-xl px-4 py-3.5 text-brand-dark placeholder-brand-lightMuted focus:border-brand-red focus:bg-white focus:outline-none transition-all">
-                        </div>
-                        <!-- Tipo de Servicio Interesado -->
-                        <div class="space-y-2">
-                            <label class="text-xs font-bold text-brand-dark uppercase tracking-wider">Servicio Principal</label>
-                            <select id="serviceSelect" class="w-full bg-brand-grayBg border border-brand-border rounded-xl px-4 py-3.5 text-brand-dark focus:border-brand-red focus:bg-white focus:outline-none transition-all">
-                                <option value="combo_completo">Retoque + Video + Web (Combo)</option>
-                                <option value="retoque_pro">Retoque Fotográfico Pro únicamente</option>
-                                <option value="videos_impacto">Videos de Alto Impacto</option>
-                                <option value="sitio_web">Sitio Web Next-Gen</option>
-                                <option value="influencer_marketing">Influencer Marketing</option>
-                            </select>
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-widest text-brand-red mb-2">Atención inicial automatizada</p>
+                            <h3 class="font-display font-extrabold text-3xl md:text-4xl text-brand-dark tracking-tight">Cotiza y envía tu material por WhatsApp.</h3>
+                            <p class="text-brand-muted text-sm md:text-base leading-relaxed mt-3">
+                                El bot recibe tu solicitud, te orienta con la cotización inicial y centraliza fotografías, videos o información del negocio para iniciar el Método RS.
+                            </p>
                         </div>
                     </div>
 
-                    <!-- Mensaje / Detalles -->
-                    <div class="space-y-2">
-                        <label class="text-xs font-bold text-brand-dark uppercase tracking-wider">Cuéntanos un poco de tu proyecto</label>
-                        <textarea id="messageArea" rows="4" placeholder="Háblanos sobre lo que necesitas, tus ideas estéticas y tus objetivos..." class="w-full bg-brand-grayBg border border-brand-border rounded-xl px-4 py-3.5 text-brand-dark placeholder-brand-lightMuted focus:border-brand-red focus:bg-white focus:outline-none transition-all"></textarea>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+                        <div class="bg-brand-grayBg border border-brand-border rounded-2xl p-5">
+                            <i class="fa-solid fa-calculator text-brand-red text-xl mb-4"></i>
+                            <h4 class="font-display font-bold text-brand-dark mb-1">Cotización</h4>
+                            <p class="text-xs text-brand-muted leading-relaxed">Indica fotos, videos o servicio que necesitas.</p>
+                        </div>
+                        <div class="bg-brand-grayBg border border-brand-border rounded-2xl p-5">
+                            <i class="fa-solid fa-cloud-arrow-up text-brand-red text-xl mb-4"></i>
+                            <h4 class="font-display font-bold text-brand-dark mb-1">Material</h4>
+                            <p class="text-xs text-brand-muted leading-relaxed">Envía imágenes, videos o datos del negocio.</p>
+                        </div>
+                        <div class="bg-brand-grayBg border border-brand-border rounded-2xl p-5">
+                            <i class="fa-solid fa-clock text-brand-red text-xl mb-4"></i>
+                            <h4 class="font-display font-bold text-brand-dark mb-1">Respuesta</h4>
+                            <p class="text-xs text-brand-muted leading-relaxed">Iniciamos el diagnóstico visual del proyecto.</p>
+                        </div>
                     </div>
 
-                    <button type="submit" class="w-full bg-brand-red hover:bg-brand-red/90 text-white font-bold text-sm uppercase tracking-widest py-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-3 shadow-md">
-                        Escribir por WhatsApp <i class="fa-brands fa-whatsapp text-sm"></i>
-                    </button>
-                </form>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <a href="https://wa.me/573214837752?text=Hola%2C%20quiero%20cotizar%20con%20Entretenimiento%20RS.%20Tengo%20material%20para%20enviar%20y%20quiero%20recibir%20orientaci%C3%B3n." target="_blank" rel="noopener" class="flex-1 bg-brand-red hover:bg-brand-red/90 text-white font-bold text-sm uppercase tracking-widest px-6 py-4 rounded-2xl transition-all duration-300 flex items-center justify-center gap-3 shadow-md">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> Cotizar por WhatsApp
+                        </a>
+                        <a href="https://wa.me/573214837752?text=Hola%2C%20quiero%20enviar%20mis%20fotos%20o%20videos%20para%20que%20Entretenimiento%20RS%20revise%20mi%20proyecto." target="_blank" rel="noopener" class="flex-1 bg-brand-dark hover:bg-brand-red text-white font-bold text-sm uppercase tracking-widest px-6 py-4 rounded-2xl transition-all duration-300 flex items-center justify-center gap-3 shadow-md">
+                            <i class="fa-solid fa-paperclip text-sm"></i> Enviar material
+                        </a>
+                    </div>
+                </div>
 
-                <!-- Mensaje de éxito del formulario -->
-                <div id="successMsg" class="hidden mt-6 bg-brand-red/10 border border-brand-red/20 p-4 rounded-xl text-center">
-                    <p class="font-display font-bold text-lg text-brand-dark">Te redirigimos a WhatsApp</p>
-                    <p class="text-xs text-brand-muted mt-1 font-semibold">El sistema automatizado de Entretenimiento RS recibirá tu solicitud inicial.</p>
+                <div class="lg:col-span-5 bg-brand-dark text-white rounded-3xl p-8 md:p-10 premium-shadow flex flex-col justify-between gap-8">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-brand-red mb-4">Mensaje recomendado</p>
+                        <div class="bg-white/10 border border-white/10 rounded-2xl p-5 text-sm leading-relaxed text-white/85">
+                            Hola, quiero cotizar con Entretenimiento RS. Me interesa mejorar la imagen visual de mi negocio y quiero enviar material para revisión.
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3 text-sm text-white/85">
+                            <i class="fa-solid fa-check text-brand-red"></i>
+                            <span>Retoque fotográfico desde 5 imágenes.</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm text-white/85">
+                            <i class="fa-solid fa-check text-brand-red"></i>
+                            <span>Videos para Reels, TikTok y Shorts.</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm text-white/85">
+                            <i class="fa-solid fa-check text-brand-red"></i>
+                            <span>Webs, marca personal e influencer marketing.</span>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/573214837752" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 bg-white text-brand-dark hover:bg-brand-red hover:text-white font-bold text-sm uppercase tracking-widest px-6 py-4 rounded-2xl transition-all duration-300">
+                        Abrir chat <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a href="https://wa.me/573214837752?text=Hola%2C%20quiero%20cotizar%20con%20Entretenimiento%20RS." target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp" class="fixed right-5 bottom-5 z-50 w-16 h-16 rounded-full bg-[#25D366] text-white flex items-center justify-center text-3xl shadow-[0_12px_30px_rgba(37,211,102,0.35)] hover:scale-105 hover:bg-brand-red transition-all duration-300">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
 
     <!-- PIE DE PÁGINA (Footer) -->
     <footer class="bg-brand-light border-t border-brand-border py-12 relative z-10">
@@ -1011,7 +1034,7 @@
             document.getElementById('deliveryDisplay').innerHTML = `<i class="fa-regular fa-clock mr-1"></i> ${deliveryDays}`;
         }
 
-        // Pasar datos del cotizador directamente al formulario de contacto
+        // Enviar datos del cotizador directamente a WhatsApp
         function sendEstimationToForm() {
             const photos = document.getElementById('photoRange').value;
             const videos = document.getElementById('videoRange').value;
@@ -1023,25 +1046,7 @@
             if (hasInfluencer) messageText += `\n- Incluye servicio de Influencer Marketing`;
             messageText += `\n\nEl cliente entrega el material original para iniciar la cotización.`;
 
-            document.getElementById('messageArea').value = messageText;
-            
-            // Desplazar suavemente al formulario de contacto
-            document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
-        }
-
-
-        // --- 5. GESTIÓN DEL FORMULARIO DE CONTACTO ---
-        function handleFormSubmit(event) {
-            event.preventDefault();
-            const name = document.getElementById('nameInput').value;
-            const phone = document.getElementById('phoneInput').value;
-            const social = document.getElementById('socialInput').value;
-            const service = document.getElementById('serviceSelect').selectedOptions[0].textContent;
-            const details = document.getElementById('messageArea').value || 'Quiero cotizar con Entretenimiento RS.';
-            const message = `Hola, soy ${name}. Me interesa cotizar con Entretenimiento RS.\n\nWhatsApp: ${phone}\nRed o web: ${social || 'Pendiente'}\nServicio: ${service}\n\nDetalle:\n${details}`;
-            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-            document.getElementById('contactForm').classList.add('hidden');
-            document.getElementById('successMsg').classList.remove('hidden');
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(messageText)}`;
             window.open(whatsappUrl, '_blank', 'noopener');
         }
 
