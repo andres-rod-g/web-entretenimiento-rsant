@@ -11,7 +11,7 @@
 - Eslogan oficial: "Estética digital que vende."
 - Frase secundaria: "Transformamos imágenes comunes en contenido visual que atrae clientes."
 - Contacto principal: WhatsApp Business `+57 321 483 7752`.
-- El WhatsApp corresponde al bot de atencion inicial, cotizaciones y recepcion de material.
+- WhatsApp es el canal de atencion directa para cotizaciones y recepcion de material.
 - Correo corporativo y redes sociales estan pendientes de definir.
 
 ## Modelo de negocio
