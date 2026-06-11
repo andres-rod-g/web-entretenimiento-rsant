@@ -6,6 +6,8 @@
 - La pagina esta en espanol y usa Tailwind CSS via CDN.
 - Fuentes externas: Google Fonts (`Plus Jakarta Sans`, `Urbanist`).
 - Iconos externos: FontAwesome via CDN.
+- Logo principal negro: `assets/logo-rs-black.png`.
+- Logo alternativo blanco: `assets/logo-rs-white.png`.
 - Eslogan oficial: "Estética digital que vende."
 - Frase secundaria: "Transformamos imágenes comunes en contenido visual que atrae clientes."
 - Contacto principal: WhatsApp Business `+57 321 483 7752`.
